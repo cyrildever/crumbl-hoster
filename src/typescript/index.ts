@@ -21,8 +21,8 @@ const main = async (): Promise<void> => {
   const url = `mongodb://${mongoUserName}:${mongoPassword}@${mongoDomain}:${mongoPort}`
   const connection = await MongoClient.connect(url)
   const collection: Collection<Crumbl> = connection.db(mongoDB).collection(mongoCollection)
-  collection.stats()
-    .then(stats => logger.info(`Hosting ${stats.count} crumbls in database`))
+  collection.estimatedDocumentCount()
+    .then(count => logger.info(`Hosting ${count} crumbls in database`))
     .catch(err => logger.error(err))
 
   const hosterController = HosterController(collection)
